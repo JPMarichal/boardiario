@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boardiario - Tu Heatmap de Emociones</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Boardiario</h1>
+            <p class="subtitle">Tu heatmap emocional diario</p>
+        </header>
+
+        <div class="mood-selector">
+            <p>¿Cómo te sientes hoy?</p>
+            <div class="mood-buttons">
+                <button class="mood-btn" data-mood="terrible" title="Terrible">😢</button>
+                <button class="mood-btn" data-mood="bad" title="Mal">😔</button>
+                <button class="mood-btn" data-mood="neutral" title="Normal">😐</button>
+                <button class="mood-btn" data-mood="good" title="Bien">🙂</button>
+                <button class="mood-btn" data-mood="excellent" title="Excelente">😄</button>
+            </div>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat">
+                <span class="stat-label">Racha actual</span>
+                <span class="stat-value" id="streak">0</span>
+                <span class="stat-unit">días</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Mood frecuente</span>
+                <span class="stat-value" id="frequent-mood">-</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Total registros</span>
+                <span class="stat-value" id="total-entries">0</span>
+            </div>
+        </div>
+
+        <div class="calendar-section">
+            <div class="calendar-header">
+                <button id="prev-month">&lt;</button>
+                <h2 id="month-year"></h2>
+                <button id="next-month">&gt;</button>
+            </div>
+            <div class="calendar-legend">
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #ef5350;"></div>
+                    <span>Terrible</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #ff9800;"></div>
+                    <span>Mal</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #fdd835;"></div>
+                    <span>Normal</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #66bb6a;"></div>
+                    <span>Bien</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background-color: #29b6f6;"></div>
+                    <span>Excelente</span>
+                </div>
+            </div>
+            <div class="weekday-labels">
+                <div>Lun</div>
+                <div>Mar</div>
+                <div>Mié</div>
+                <div>Jue</div>
+                <div>Vie</div>
+                <div>Sáb</div>
+                <div>Dom</div>
+            </div>
+            <div class="calendar" id="calendar"></div>
+        </div>
+
+        <div class="note-section">
+            <textarea id="note-input" placeholder="Agrega una nota para hoy (opcional)..." maxlength="200"></textarea>
+            <div class="note-counter">
+                <span id="note-count">0</span>/200
+            </div>
+        </div>
+
+        <footer>
+            <button id="clear-data" class="btn-danger">Limpiar datos</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
